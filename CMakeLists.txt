@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.31)
+project(MultiProject)
+
+if(PROJECT_TO_BUILD STREQUAL "Client")
+    add_subdirectory(Client)
+elseif(PROJECT_TO_BUILD STREQUAL "Server")
+    add_subdirectory(Server)
+else()
+    message(FATAL_ERROR "Unknown project: set -DPROJECT_TO_BUILD=A or B")
+endif()
